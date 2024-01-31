@@ -97,3 +97,59 @@ let ApprentiRobotVideo = new PopUpVideo(
 ```
 _video => Link of the video
 
+
+***
+## 2. How to create a touchpoint with an action 
+
+### Class InteratAction : Allow you to make an action in the map with a touchpoint (teleport/openDoor ..)
+
+```javascript
+class InteractAction extends Dialog {
+    constructor(_layer, _message, _dialog, _dialog_condition, _object, _function_action, _category_tracker, _type_tracker, _name_tracker) {
+      super(_layer, _message, _dialog, _object, _category_tracker, _type_tracker, _name_tracker);
+}
+
+let doorTrappedRoom = new InteractAction(
+  "InteractAction/TrappedRoom/FinalDoor",
+  "Appuyez sur espace pour insérer la carte d'accès",
+  ["La porte est ouverte"],
+  ["Vous devez avoir la carte d'accès"],
+  'doorTrappedRoomText',
+  () => {
+    if (WA.player.state["cardAccess"] != null && WA.player.state["cardAccess"] == true)
+    {
+      WA.room.hideLayer('beforePlayer/TrappedRoom/DoorFinal');
+      WA.room.hideLayer('beforePlayer/TrappedRoom/CollideDoorFinal');
+      WA.room.showLayer('beforePlayer/TrappedRoom/DoorFinalOpen');
+      
+      WA.player.state.saveVariable("cardAccessStep3", true, {
+        public: true,
+        persist: true,
+        ttl: 720 * 3600,
+        scope: "world"
+      });
+      console.log('ACCESS STEP 3', WA.player.state["cardAccessStep3"]);
+      return true;
+    }
+    else
+    {
+      console.log('KO_2');
+      return false;
+    }
+  },
+  "interract",
+  "InteractAction",
+  "Object_doorTrappedRoom"
+);
+
+```
+_function_action : function => It's here where you write your function to apply when interract with the touchpoint
+
+<img width="1304" alt="Capture d’écran 2024-01-31 à 14 41 48" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/404effdc-0afa-48ca-a9c6-46da518d3a8d">
+
+
+<img width="1454" alt="Capture d’écran 2024-01-31 à 14 42 28" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/a42ea4fe-1e12-4871-b956-efa9b911da37">
+
+
+
+

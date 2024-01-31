@@ -1,5 +1,3 @@
-# Welcome to the test-wa-mathis
-
 ## 1. How to create a simple touchpoint
 
 ### Class Dialog : Allow you to create a touchpoint with just a popup 

@@ -2,7 +2,14 @@
 
 ### Class Dialog : Allow you to create a touchpoint with just a popup 
 
+
 ```javascript
+
+class Dialog extends Interaction {
+    constructor(_layer, _message, _dialog, _object, _category_tracker, _type_tracker, _name_tracker) {
+      super(_layer, _message, _category_tracker, _type_tracker, _name_tracker);
+}
+
 let Captain = new Dialog(
    "Pnjs/pnj2", 
    "Appuyez sur espace pour discuter avec le Capitaine !",
@@ -42,6 +49,12 @@ let Captain = new Dialog(
 ***
 ### Class Modal : Allow you to create a touchpoint with a modal
 ```javascript
+
+class Modal extends Interaction {
+    constructor(_layer, _message, _modal, _position, _category_tracker, _type_tracker, _name_tracker) {
+      super(_layer, _message, _category_tracker, _type_tracker, _name_tracker);
+    }
+}
 let Vidéo = new Modal(
   "Zones/Vidéo",
   "Appuyez sur espace pour regarder la vidéo !",
@@ -73,6 +86,12 @@ linkVideo => Link where the modal goes
 ### Class PopUpVideo : Allow you to create a touchpoint with a popup then the modal who appears
 
 ```javascript
+class PopUpVideo extends Dialog {
+    constructor(_layer, _message, _dialog, _object, _video, _category_tracker, _type_tracker, _name_tracker) {
+      super(_layer, _message, _dialog, _object, _category_tracker, _type_tracker, _name_tracker);
+    }
+}
+
 let ApprentiRobotVideo = new PopUpVideo(
   "Pnjs/MetierRoom/ApprentiRobot",
   "Appuyez sur espace pour regarder la vidéo !",

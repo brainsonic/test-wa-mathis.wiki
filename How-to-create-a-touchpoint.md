@@ -145,11 +145,107 @@ let doorTrappedRoom = new InteractAction(
 ```
 _function_action : function => It's here where you write your function to apply when interract with the touchpoint
 
+
+
 <img width="1304" alt="Capture d’écran 2024-01-31 à 14 41 48" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/404effdc-0afa-48ca-a9c6-46da518d3a8d">
 
 
 <img width="1454" alt="Capture d’écran 2024-01-31 à 14 42 28" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/a42ea4fe-1e12-4871-b956-efa9b911da37">
 
 
+***
+
+### Class ModalAction : Allow you to make an action in the map with a touchpoint modal 
+
+```javascript
+class ModalAction extends Modal {
+    constructor(_layer, _message, _modal, _position, _function_action, _category_tracker, _type_tracker, _name_tracker) {
+      super(_layer, _message, _modal, _position, _category_tracker, _type_tracker, _name_tracker);
+    }
+}
+
+let YumiTrappedBot = new ModalAction(
+  "Pnjs/TrappedRoom/YumiDepart_1",
+  "Appuyez sur espace pour discuter avec Yumi !",
+  YumiLabBotLink,
+  "right",
+  () => {
+      var variable = "TalkToYumiTrappedRoom";
+      if (WA.player.state[variable] == null)
+      {
+        console.log('VARIABLE YUMMI');
+        WA.player.state.saveVariable(variable, true, {
+          public: true,
+          persist: true,
+          ttl: 720 * 3600,
+          scope: "world"
+        })
+      }
+      return true;
+  },
+  "interact",
+  "PNJ",
+  "PNJ_YumiDepartTrappedRoom",
+);
+
+```
+
+Same thing than above
+
+Case you can use it : 
+
+* When you need to talk to a BOT before taking an item for exemple
+
+<img width="1400" alt="Capture d’écran 2024-01-31 à 14 59 07" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/517aa72e-33c2-430d-8913-91bb9e46c50c">
+
+
+<img width="1474" alt="Capture d’écran 2024-01-31 à 14 59 17" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/850be945-9d68-47e8-aab7-b5fd6a1ac63f">
+
+
+<img width="966" alt="Capture d’écran 2024-01-31 à 14 59 24" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/46f1d55e-a413-4541-b5fa-5bf526fb669b">
+
+
+***
+
+### Class PopUpVideoAction : Allow you to make an action in the map with a touchpoint popUpVideo
+```javascript
+class PopUpVideoAction extends InteractAction {
+  constructor(_layer, _message, _dialog, _object, _video, _function_action, _category_tracker, _type_tracker, _name_tracker) {
+    super(_layer, _message, _dialog, "Erreur dialogue", _object, _function_action, _category_tracker, _type_tracker, _name_tracker);
+  }
+}
+
+let redButtonForm = new PopUpVideoAction(
+  "Step4/Last/Redbutton",
+  "Appuyez sur espace pour ouvrir le formulaire !",
+  [
+    "Bravo ! Tu viens de sauver le monde Yumi !!"
+  ],
+  "redButtonTxt",
+  formLink,
+  () => {
+    WA.room.hideLayer('Step4/Last/ButtonNotPressed_1');
+    WA.room.hideLayer('Step4/Last/ButtonNotPressed_2');
+    WA.room.hideLayer('Step4/Last/ButtonNotPressed');
+    return true;
+  },
+  "right",
+  "interact",
+  "Form",
+  "Formulaire_final"
+);
+
+```
+Same thing than above
+
+Case you can use it : 
+
+* When you want to open a form and make an action in addition
+
+<img width="1365" alt="Capture d’écran 2024-01-31 à 15 08 09" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/e88b98f2-0d6e-472f-96f7-3d48960aaeb1">
+
+<img width="1408" alt="Capture d’écran 2024-01-31 à 15 08 24" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/9266da6d-07ca-496b-ab27-a9c0b72662d1">
+
+<img width="1323" alt="Capture d’écran 2024-01-31 à 15 08 31" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/8c83e554-db16-4c75-b9d6-e74f54204a78">
 
 

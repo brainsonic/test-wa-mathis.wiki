@@ -20,13 +20,24 @@ let coatRackHint = new ItemOnLayer(
   "Object_coatRackItem"
 ); 
 ```
-_layer : string => Layer where you can interact that you have set in Tiled
+ _layer : string => Layer where you can interact that you have set in Tiled
+
+<img width="1020" alt="Capture d’écran 2024-01-31 à 12 39 08" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/01c75d94-dd42-405b-a32e-8bd89c178834">
+
 
 _message : string => Text when you are in the layer
 
-_dialog : array[string] => Text when you pickup the item
+<img width="1176" alt="Capture d’écran 2024-01-31 à 12 42 43" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/cc57ac2c-4a35-47c5-b1d6-9311e8a3ffc0">
 
-_object => Place that the popup will be displayed -> create with blue rectangle in the tiled and name it
+
+_dialog : array[string] (Each index is a page of the popup, it's to avoid a long text in one popup) => Text that will be display in the popup
+
+<img width="835" alt="Capture d’écran 2024-01-31 à 11 52 40" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/a4f2c481-085e-4995-98b8-989485916a28">
+
+
+ _object : string => Place that the popup will be displayed -> create with blue rectangle in the tiled and name it
+
+<img width="1094" alt="Capture d’écran 2024-01-31 à 12 36 50" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/65d0427c-f7ee-4865-a9c5-39dd30e895b9">
 
 _item => Name of the hint (set the variable in the player)
 

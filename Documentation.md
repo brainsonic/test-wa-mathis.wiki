@@ -26,6 +26,7 @@ let Captain = new Dialog(
  "interact" => Category of the tracker (here it's an interaction)
 
  "PNJ" => Type of the tracker (here it's an interaction with a PNJ)
+
  "PNJ_Capitaine" => Name of the tracker (here the tracker is the PNJ captain)
 
 <img width="835" alt="Capture d’écran 2024-01-31 à 11 52 40" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/a4f2c481-085e-4995-98b8-989485916a28">

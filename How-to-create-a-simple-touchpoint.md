@@ -20,31 +20,31 @@ let Captain = new Dialog(
    "PNJ_Capitaine"
  );
 ```
- "Pnjs/pnj2" : string => Layer where you can interact that you have set in Tiled
+ _layer : string => Layer where you can interact that you have set in Tiled
 
 <img width="1020" alt="Capture d’écran 2024-01-31 à 12 39 08" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/01c75d94-dd42-405b-a32e-8bd89c178834">
 
 
- "Appuyez sur espace pour discuter avec le Capitaine !" : string => Text when you are in the layer
+_message : string => Text when you are in the layer
 
 <img width="1176" alt="Capture d’écran 2024-01-31 à 12 42 43" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/cc57ac2c-4a35-47c5-b1d6-9311e8a3ffc0">
 
 
- "textCaptain" : array[string] (Each index is a page of the popup, it's to avoid a long text in one popup) => Text that will be display in the popup
+_dialog : array[string] (Each index is a page of the popup, it's to avoid a long text in one popup) => Text that will be display in the popup
 
 <img width="835" alt="Capture d’écran 2024-01-31 à 11 52 40" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/a4f2c481-085e-4995-98b8-989485916a28">
 
 
- "pnj2text" => Place that the popup will be displayed -> create with blue rectangle in the tiled and name it
+ _object : string => Place that the popup will be displayed -> create with blue rectangle in the tiled and name it
 
 <img width="1094" alt="Capture d’écran 2024-01-31 à 12 36 50" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/65d0427c-f7ee-4865-a9c5-39dd30e895b9">
 
 
- "interact" => Category of the tracker (here it's an interaction)
+ _category_tracker : string => Category of the tracker (here it's an interaction)
 
- "PNJ" => Type of the tracker (here it's an interaction with a PNJ)
+ _type_tracker : string => Type of the tracker (here it's an interaction with a PNJ)
 
- "PNJ_Capitaine" => Name of the tracker (here the tracker is the PNJ captain)
+_name_tracker : string => Name of the tracker (here the tracker is the PNJ captain)
 
 ***
 ### Class Modal : Allow you to create a touchpoint with a modal
@@ -65,19 +65,9 @@ let Vidéo = new Modal(
   "Video_Salle_Conf"
 );
 ```
-"Zones/Vidéo" => Same
+_modal => Link where the modal goes
 
-"Appuyez sur espace pour regarder la vidéo !" => Same
- 
-linkVideo => Link where the modal goes
-
-"center" => Modal position when you open
-
-"interact" => Tracker_category
-
-"Video" => Tracker_type
-
-"Video_Salle_Conf" => Tracker_name
+_position => Modal position when you open
 
 <img width="1496" alt="Capture d’écran 2024-01-31 à 12 09 55" src="https://github.com/brainsonic/test-wa-mathis/assets/92047026/f7d487e3-c951-428f-b00b-7cdb8723a61c">
 
@@ -105,7 +95,5 @@ let ApprentiRobotVideo = new PopUpVideo(
   "Video_Thomas"
 )
 ```
-  [ "Thomas est apprenti dans la robotique. Découvrez son métier en vidéo ! "  ] => Text in the Popup
-
-  apprentiRobotLink => Link of the video
+_video => Link of the video
 

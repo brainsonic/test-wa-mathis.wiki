@@ -1,4 +1,4 @@
-## 3. How to create a bot CSML
+## How to create a bot CSML
 
 It's very simple to create your own bot using CSML Studio - Let's see what can we do
 

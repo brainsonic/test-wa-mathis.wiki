@@ -1,4 +1,4 @@
-## 2. How to set an item to a player
+## How to set an item to a player
 
 ### Class ItemOnLayer : Set an item to player
 

@@ -236,7 +236,7 @@ let redButtonForm = new PopUpVideoAction(
 );
 
 ```
-Same thing than above
+Same thing than above.
 
 Case you can use it : 
 

@@ -77,7 +77,7 @@ _position => Modal position when you open
 
 ```javascript
 class PopUpVideo extends Dialog {
-    constructor(_layer, _message, _dialog, _object, _video, _category_tracker, _type_tracker, _name_tracker) {
+    constructor(_layer, _message, _dialog, _object, _video, _category_tracker, _type_tracker, _name_tracker, _position = 'center') {
       super(_layer, _message, _dialog, _object, _category_tracker, _type_tracker, _name_tracker);
     }
 }
@@ -96,7 +96,7 @@ let ApprentiRobotVideo = new PopUpVideo(
 )
 ```
 _video => Link of the video
-
+_position => Position of the modal
 
 ***
 ## 2. How to create a touchpoint with an action 
